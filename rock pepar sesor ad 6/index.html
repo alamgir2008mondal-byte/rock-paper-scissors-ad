@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors Ad</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#111;
+overflow:hidden;
+}
+
+.container{
+width:min(95vw,540px);
+aspect-ratio:3/4;
+position:relative;
+overflow:hidden;
+border-radius:30px;
+
+background:
+radial-gradient(circle at center,
+#ffd700 0%,
+#d89b00 30%,
+#6b4300 60%,
+#111 100%);
+
+box-shadow:
+0 0 40px rgba(255,215,0,.5),
+inset 0 0 120px rgba(0,0,0,.6);
+}
+
+.bg-glow{
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle,
+rgba(255,255,255,.12),
+transparent 70%);
+animation:pulse 4s infinite;
+}
+
+.content{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding-top:40px;
+}
+
+.logo{
+font-size:24px;
+font-weight:800;
+color:#fff4a8;
+text-shadow:0 0 15px gold;
+opacity:0;
+transform:scale(.5);
+}
+
+.title{
+margin-top:10px;
+font-size:48px;
+font-weight:800;
+text-align:center;
+line-height:1.05;
+color:#ffd500;
+
+opacity:0;
+transform:scale(.5);
+
+text-shadow:
+0 0 10px #ffd500,
+0 0 25px #ffd500,
+0 0 50px #ffb700;
+}
+
+.score{
+display:flex;
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+width:140px;
+height:105px;
+background:#2d2d2d;
+border-radius:20px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+font-weight:700;
+color:white;
+
+opacity:0;
+transform:scale(.5);
+}
+
+.card span{
+font-size:40px;
+color:#33ff33;
+}
+
+.turn{
+margin-top:18px;
+font-size:30px;
+font-weight:800;
+
+opacity:0;
+
+color:#ff3333;
+
+text-shadow:
+0 0 10px #ff0000,
+0 0 20px #ff0000,
+0 0 40px #ff5555;
+}
+
+.countdown{
+margin-top:12px;
+font-size:50px;
+font-weight:800;
+color:white;
+min-height:60px;
+
+text-shadow:
+0 0 15px white;
+}
+
+.battle{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:18px;
+margin-top:10px;
+}
+
+.hand{
+width:110px;
+height:110px;
+background:white;
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:55px;
+
+box-shadow:
+0 0 25px rgba(255,255,255,.3);
+}
+
+.vs{
+font-size:34px;
+font-weight:800;
+color:#ffd700;
+
+text-shadow:
+0 0 15px gold;
+}
+
+.winner{
+margin-top:15px;
+font-size:30px;
+font-weight:800;
+color:white;
+min-height:40px;
+
+text-shadow:
+0 0 20px gold;
+}
+
+.play-now{
+position:absolute;
+left:20px;
+bottom:25px;
+
+padding:16px 28px;
+
+border-radius:50px;
+
+background:#ffe100;
+color:#111;
+
+font-size:22px;
+font-weight:800;
+
+opacity:0;
+
+animation:ctaGlow 1.2s infinite alternate;
+}
+
+.restart{
+position:absolute;
+right:20px;
+bottom:25px;
+
+padding:16px 24px;
+
+border:none;
+border-radius:15px;
+
+background:#ff0037;
+color:white;
+
+font-size:20px;
+font-weight:800;
+
+opacity:0;
+
+box-shadow:
+0 0 25px rgba(255,0,55,.7);
+}
+
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+
+background:#ffd700;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px #ffd700;
+
+pointer-events:none;
+
+animation:floatUp linear forwards;
+}
+
+.show{
+animation:pop .5s forwards;
+}
+
+.slide{
+animation:slide .5s forwards;
+}
+
+.up{
+animation:up .6s forwards;
+}
+
+@keyframes pop{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+@keyframes slide{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes up{
+from{
+opacity:0;
+transform:translateY(60px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+@keyframes ctaGlow{
+from{
+box-shadow:
+0 0 20px #ffe100,
+0 0 50px #ffbf00;
+}
+to{
+box-shadow:
+0 0 35px white,
+0 0 70px #ffd700,
+0 0 100px #ffbf00;
+}
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-900px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="bg-glow"></div>
+
+<div class="content">
+
+<div class="logo">
+👑 JR ALAMGIR 👑
+</div>
+
+<div class="title">
+✊ Rock Paper<br>
+Scissors ✌️
+</div>
+
+<div class="score">
+
+<div class="card">
+Alamgir
+<span id="aScore">0</span>
+</div>
+
+<div class="card">
+Rohan
+<span id="rScore">0</span>
+</div>
+
+</div>
+
+<div class="turn" id="turnText">
+🎯 Alamgir Turn
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<div class="battle">
+
+<div class="hand" id="playerHand">
+❔
+</div>
+
+<div class="vs">
+VS
+</div>
+
+<div class="hand" id="botHand">
+❔
+</div>
+
+</div>
+
+<div class="winner" id="winnerText"></div>
+
+</div>
+
+<div class="play-now">
+PLAY NOW
+</div>
+
+<button class="restart">
+Restart Game
+</button>
+
+<script>
+
+/* PART 2 STARTS HERE */const logo=document.querySelector(".logo");
+const title=document.querySelector(".title");
+const cards=document.querySelectorAll(".card");
+
+const turnText=
+document.getElementById("turnText");
+
+const countdown=
+document.getElementById("countdown");
+
+const playerHand=
+document.getElementById("playerHand");
+
+const botHand=
+document.getElementById("botHand");
+
+const winnerText=
+document.getElementById("winnerText");
+
+const aScore=
+document.getElementById("aScore");
+
+const rScore=
+document.getElementById("rScore");
+
+const playBtn=
+document.querySelector(".play-now");
+
+const restartBtn=
+document.querySelector(".restart");
+
+const container=
+document.querySelector(".container");
+
+let alamgirScore=0;
+let rohanScore=0;
+
+const choices=[
+"✊",
+"✋",
+"✌️"
+];
+
+/* INTRO ANIMATION */
+
+setTimeout(()=>{
+logo.classList.add("show");
+},300);
+
+setTimeout(()=>{
+title.classList.add("show");
+},700);
+
+setTimeout(()=>{
+cards[0].classList.add("show");
+},1100);
+
+setTimeout(()=>{
+cards[1].classList.add("show");
+},1400);
+
+setTimeout(()=>{
+turnText.classList.add("slide");
+},1800);
+
+setTimeout(()=>{
+playBtn.classList.add("up");
+},2500);
+
+setTimeout(()=>{
+restartBtn.classList.add("up");
+},3200);
+
+/* AUDIO */
+
+let audioCtx;
+
+function initAudio(){
+
+if(!audioCtx){
+
+audioCtx=
+new(
+window.AudioContext||
+window.webkitAudioContext
+)();
+
+}
+
+}
+
+document.body.addEventListener(
+"click",
+initAudio,
+{once:true}
+);
+
+function beep(freq,time=.15){
+
+if(!audioCtx) return;
+
+const osc=
+audioCtx.createOscillator();
+
+const gain=
+audioCtx.createGain();
+
+osc.type="triangle";
+osc.frequency.value=freq;
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+
+gain.gain.setValueAtTime(
+0.08,
+audioCtx.currentTime
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.001,
+audioCtx.currentTime+time
+);
+
+osc.start();
+osc.stop(
+audioCtx.currentTime+time
+);
+
+}
+
+/* PARTICLES */
+
+function createParticle(){
+
+const p=
+document.createElement("div");
+
+p.className="particle";
+
+const size=
+Math.random()*8+4;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+
+p.style.left=
+Math.random()*100+"%";
+
+p.style.bottom="-20px";
+
+p.style.animationDuration=
+(Math.random()*4+4)+"s";
+
+container.appendChild(p);
+
+setTimeout(()=>{
+p.remove();
+},8000);
+
+}
+
+setInterval(()=>{
+createParticle();
+},250);
+
+/* WINNER */
+
+function getWinner(a,b){
+
+if(a===b)
+return "DRAW";
+
+if(
+(a==="✊"&&b==="✌️")||
+(a==="✋"&&b==="✊")||
+(a==="✌️"&&b==="✋")
+){
+return "ALAMGIR";
+}
+
+return "ROHAN";
+
+}
+
+/* GAMEPLAY */
+
+function playRound(){
+
+winnerText.textContent="";
+
+turnText.textContent=
+"🎯 Alamgir Turn";
+
+turnText.style.color=
+"#ff3333";
+
+playerHand.textContent="❔";
+botHand.textContent="❔";
+
+countdown.textContent="3";
+
+beep(600);
+
+setTimeout(()=>{
+countdown.textContent="2";
+beep(700);
+},500);
+
+setTimeout(()=>{
+countdown.textContent="1";
+beep(800);
+},1000);
+
+setTimeout(()=>{
+
+turnText.textContent=
+"🔥 Rohan Turn";
+
+turnText.style.color=
+"#00d5ff";
+
+},1200);
+
+setTimeout(()=>{
+
+countdown.textContent="";
+
+const player=
+choices[
+Math.floor(
+Math.random()*3
+)
+];
+
+const bot=
+choices[
+Math.floor(
+Math.random()*3
+)
+];
+
+playerHand.textContent=
+player;
+
+botHand.textContent=
+bot;
+
+const winner=
+getWinner(
+player,
+bot
+);
+
+if(
+winner==="ALAMGIR"
+){
+
+alamgirScore++;
+
+aScore.textContent=
+alamgirScore;
+
+winnerText.textContent=
+"🏆 ALAMGIR WINS";
+
+beep(1100,.25);
+
+}
+
+else if(
+winner==="ROHAN"
+){
+
+rohanScore++;
+
+rScore.textContent=
+rohanScore;
+
+winnerText.textContent=
+"🔥 ROHAN WINS";
+
+beep(450,.25);
+
+}
+
+else{
+
+winnerText.textContent=
+"🤝 DRAW";
+
+beep(850,.25);
+
+}
+
+for(
+let i=0;
+i<30;
+i++
+){
+
+setTimeout(()=>{
+createParticle();
+},i*20);
+
+}
+
+setTimeout(()=>{
+
+turnText.textContent=
+"🎯 Alamgir Turn";
+
+turnText.style.color=
+"#ff3333";
+
+},2000);
+
+},1600);
+
+}
+
+/* START AUTO DEMO */
+
+setTimeout(()=>{
+
+playRound();
+
+setInterval(
+playRound,
+4200
+);
+
+},3500);
+
+/* RESTART */
+
+restartBtn.addEventListener(
+"click",
+()=>{
+
+alamgirScore=0;
+rohanScore=0;
+
+aScore.textContent=0;
+rScore.textContent=0;
+
+playerHand.textContent="❔";
+botHand.textContent="❔";
+
+winnerText.textContent=
+"🔄 RESTARTED";
+
+beep(1200,.2);
+
+}
+);
+
+</script>
+
+</div>
+
+</body>
+</html>
